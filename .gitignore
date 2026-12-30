@@ -1,0 +1,14 @@
+# Gradle
+.gradle/
+build/
+.cxx/
+.kotlin/
+local.properties
+
+# Native build artifacts (made by build-native.sh)
+src/main/jniLibs/
+
+# IDE
+.idea/
+*.iml
+.DS_Store

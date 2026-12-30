@@ -37,3 +37,6 @@ updates:
       - dependency-name: "*"
         update-types:
           - version-update:semver-major
+      # A compiler that drops languageVersion 2.1 (build.gradle.kts) shuts out consumers on it.
+      - dependency-name: "org.jetbrains.kotlin*"
+        versions: [">=2.4"]

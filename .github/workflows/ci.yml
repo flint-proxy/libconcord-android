@@ -1,0 +1,62 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Detekt
+        run: |
+          curl -fsSLo "$RUNNER_TEMP/detekt.jar" https://github.com/detekt/detekt/releases/download/v1.23.7/detekt-cli-1.23.7-all.jar
+          echo "84beded283012cb2b38bcaef4996452fcd6069d2e9ca74b50eaa79e0ad21897e  $RUNNER_TEMP/detekt.jar" | sha256sum -c -
+          java -jar "$RUNNER_TEMP/detekt.jar" --input src --build-upon-default-config --config detekt.yml
+      - name: Shellcheck
+        run: shellcheck build-native.sh scripts/*.sh
+      - name: The example in the READMEs is the tested one
+        run: |
+          python3 - <<'PY'
+          import pathlib, sys
+          example = pathlib.Path("src/androidTest/kotlin/io/github/oviron/libconcord/example")
+          stale = [
+              f"{readme}: {source.name}"
+              for readme in ("README.md", "README.ru.md")
+              for source in sorted(example.glob("*.kt"))
+              if source.read_text().split("\n\n", 1)[1].strip() not in pathlib.Path(readme).read_text()
+          ]
+          sys.exit("The example differs in " + ", ".join(stale) if stale else 0)
+          PY
+
+  secrets-scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  build:
+    uses: ./.github/workflows/build.yml

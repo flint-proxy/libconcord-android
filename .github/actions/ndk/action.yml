@@ -1,0 +1,15 @@
+name: ndk
+description: Installs the NDK that build.gradle.kts names, if the runner lacks it, and points ANDROID_NDK at it.
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        version="$(sed -n 's/^ *ndkVersion = "\(.*\)"$/\1/p' build.gradle.kts)"
+        [ -n "$version" ] || { echo "::error::no ndkVersion in build.gradle.kts"; exit 1; }
+        ndk="$ANDROID_HOME/ndk/$version"
+        if [ ! -d "$ndk" ]; then
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$version" > /dev/null
+        fi
+        echo "ANDROID_NDK=$ndk" >> "$GITHUB_ENV"

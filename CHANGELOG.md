@@ -9,6 +9,18 @@ changes bump `bridgeABI`.
 
 ## [Unreleased]
 
+## [0.1.1-flint.6] - 2026-12-31
+
+The Kotlin API and `bridgeABI` (1) are the same.
+
+### Changed
+- Concord v0.1.1-flint.6. What is new in it is in its
+  [changelog](https://github.com/flint-proxy/concord/blob/v0.1.1-flint.6/CHANGELOG.md).
+- A node with `reality-opts` and no `client-version` names Xray 26.12.31 to the
+  server. It named 1.8.2, and a server with `minClientVer` answered with its
+  cover site. A server with a `maxClientVer` under 26.12.31 now needs
+  `client-version` in the profile.
+
 ## [0.1.1-flint.5] - 2026-12-31
 
 The Kotlin API and `bridgeABI` (1) are the same.

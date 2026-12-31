@@ -84,10 +84,12 @@ Both public keys are in the root of this repository. OpenPGP fingerprint: `1139 
 
 | Library | Concord core | `bridgeABI` |
 | :--- | :--- | :---: |
+| `v0.1.1-flint.4` | `v0.1.1-flint.4` | 1 |
+| `v0.1.1-flint.3` | `v0.1.1-flint.3` | 1 |
 | `v0.1.1-flint.2` | `v0.1.1-flint.2` | 1 |
 | `v0.1.1-flint.1` | `v0.1.1-flint.1` | 1 |
 
-Releases up to `v0.1.1-flint.2` were made in [oviron/concord](https://github.com/oviron/concord/releases), where the library lived before, and stay there.
+Releases up to `v0.1.1-flint.3` were made in [oviron/concord](https://github.com/oviron/concord/releases), where the library lived before, and stay there.
 
 </details>
 

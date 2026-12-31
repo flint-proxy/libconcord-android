@@ -40,33 +40,12 @@ fi
 work="$root/build/native"
 mkdir -p "$work"
 
-sha256() {
-    if command -v sha256sum >/dev/null; then sha256sum "$1"; else shasum -a 256 "$1"; fi | cut -d' ' -f1
-}
-
 # The core embeds assets/ca-certificates.crt, which is empty in its tree. Its
-# releases fill in the bundle pinned in its ca-bundle action, and so do we,
-# reading the pin there: a new core brings its own.
-ca_action=core/.github/actions/ca-bundle/action.yml
-ca_asset=core/assets/ca-certificates.crt
-ca_name="$(sed -n 's/^ *CA_BUNDLE: *\([A-Za-z0-9._-]*\) *$/\1/p' "$ca_action")"
-ca_sha="$(sed -n 's/^ *CA_BUNDLE_SHA256: *\([0-9a-f]\{64\}\) *$/\1/p' "$ca_action")"
-if [ -z "$ca_name" ] || [ -z "$ca_sha" ]; then
-    echo "No pinned CA bundle in $ca_action" >&2
-    exit 1
-fi
-ca_bundle="$work/$ca_name"
-if [ ! -f "$ca_bundle" ] || [ "$(sha256 "$ca_bundle")" != "$ca_sha" ]; then
-    curl -fsSL --retry 3 -o "$ca_bundle" "https://curl.se/ca/$ca_name"
-    if [ "$(sha256 "$ca_bundle")" != "$ca_sha" ]; then
-        echo "SHA-256 mismatch: $ca_name" >&2
-        rm -f "$ca_bundle"
-        exit 1
-    fi
-fi
-# Put back afterwards, so the submodule stays clean.
+# releases fill in the bundle that its tool/fetch_ca_bundle.sh pins, and so do
+# we: a new core brings its own. Put back afterwards, so the submodule stays
+# clean.
 trap 'git -C "$root/core" checkout -q -- assets/ca-certificates.crt' EXIT
-cp "$ca_bundle" "$ca_asset"
+(cd core && bash tool/fetch_ca_bundle.sh "$work")
 
 export PATH="$toolchain/bin:$PATH"
 export ANDROID_NDK_HOME="$ANDROID_NDK"

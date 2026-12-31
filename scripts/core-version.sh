@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Prints the release tag of oviron/concord that the core submodule is pinned
+# Prints the release tag of flint-proxy/concord that the core submodule is pinned
 # to, and fails if it is pinned to anything else. Asks the remote for its
 # tags, so it needs no checkout of the submodule.
 set -euo pipefail

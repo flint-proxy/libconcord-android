@@ -1,17 +1,17 @@
 <div align="center">
 
-# libconcord-android
+<a href="https://github.com/flint-proxy"><img src="https://raw.githubusercontent.com/flint-proxy/.github/main/brand/banner-libconcord-android.jpg" alt="libconcord-android: ядро Concord как Android-библиотека" width="100%"></a>
 
 **Самостоятельная Android JNI-библиотека с прокси-ядром `concord` (`libconcord.so`, выравнивание 16 КБ) и небольшим Kotlin-фасадом.**
 
 [English](README.md) · **Русский**
 
 <p>
-  <a href="https://github.com/oviron/libconcord-android/releases"><img src="https://img.shields.io/github/v/release/oviron/libconcord-android?include_prereleases&style=flat-square&color=FF6B00&logo=github" alt="Последний релиз"></a>
-  <a href="https://github.com/oviron/libconcord-android/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/oviron/libconcord-android/ci.yml?branch=main&style=flat-square&logo=githubactions&logoColor=white&label=CI" alt="Статус CI"></a>
-  <a href="https://github.com/oviron/libconcord-android/releases"><img src="https://img.shields.io/badge/Android-API%2024%2B%20%C2%B7%2016%20KB%20aligned-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android API 24+ 16 KB aligned"></a>
+  <a href="https://github.com/flint-proxy/libconcord-android/releases"><img src="https://img.shields.io/github/v/release/flint-proxy/libconcord-android?include_prereleases&style=flat-square&color=FF6B00&logo=github" alt="Последний релиз"></a>
+  <a href="https://github.com/flint-proxy/libconcord-android/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/flint-proxy/libconcord-android/ci.yml?branch=main&style=flat-square&logo=githubactions&logoColor=white&label=CI" alt="Статус CI"></a>
+  <a href="https://github.com/flint-proxy/libconcord-android/releases"><img src="https://img.shields.io/badge/Android-API%2024%2B%20%C2%B7%2016%20KB%20aligned-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android API 24+ 16 KB aligned"></a>
   <a href="https://github.com/concord-net/concord"><img src="https://img.shields.io/badge/concord-v0.1.1-162B3D?style=flat-square" alt="concord v0.1.1"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/oviron/libconcord-android?style=flat-square&color=2B6CB0" alt="Лицензия GPL-3.0"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/flint-proxy/libconcord-android?style=flat-square&color=2B6CB0" alt="Лицензия GPL-3.0"></a>
 </p>
 
 <p>
@@ -33,7 +33,7 @@
 
 ## Ядро
 
-В каждом релизе — **[oviron/concord](https://github.com/oviron/concord)**, форк, который следует за [concord-net/concord](https://github.com/concord-net/concord) и добавляет:
+В каждом релизе — **[flint-proxy/concord](https://github.com/flint-proxy/concord)**, форк, который следует за [concord-net/concord](https://github.com/concord-net/concord) и добавляет:
 
 - ClientHello Chrome 155 (`client-fingerprint: chrome155`), обновлённый `firefox` и `reality-opts.client-version`;
 - значения XHTTP по умолчанию как в Xray-core; параметры запроса в пути XHTTP уходят так, как записаны;
@@ -54,7 +54,7 @@
 | `libconcord-android-<tag>.metadata.json` | Манифест: версия ядра, `bridgeABI`, список ABI, SHA-256 файла `.aar` |
 | `SHA256SUMS` | Контрольная сумма SHA-256 файла `.aar` |
 
-Подписи появляются после публикации релиза, когда `.aar` проверен по аттестации сборки. Они сделаны ключами [libmihomo-android](https://github.com/oviron/libmihomo-android/blob/main/README.ru.md); гибридную проверяет `tools/sign-aar` оттуда же.
+Подписи появляются после публикации релиза, когда `.aar` проверен по аттестации сборки. Они сделаны ключами [libmihomo-android](https://github.com/flint-proxy/libmihomo-android/blob/main/README.ru.md); гибридную проверяет `tools/sign-aar` оттуда же.
 
 Проверка перед подключением:
 
@@ -62,8 +62,10 @@
 sha256sum -c SHA256SUMS
 
 # Собрано релизным workflow этого репозитория из этого тега
-gh attestation verify libconcord-android-<tag>.aar -R oviron/libconcord-android \
-  --signer-workflow oviron/libconcord-android/.github/workflows/release.yml \
+# (до v0.1.1-flint.5 включительно он назывался oviron/libconcord-android:
+# вместо -R укажите --owner oviron, а в --signer-workflow — прежнее имя)
+gh attestation verify libconcord-android-<tag>.aar -R flint-proxy/libconcord-android \
+  --signer-workflow flint-proxy/libconcord-android/.github/workflows/release.yml \
   --source-ref refs/tags/<tag>
 
 # Подпись OpenPGP (ключ импортируется один раз)
@@ -72,7 +74,7 @@ gpg --verify libconcord-android-<tag>.aar.asc libconcord-android-<tag>.aar
 # Ожидается: Good signature from "oviron <awdonkin@gmail.com>"
 
 # Гибридная постквантовая подпись (Ed25519 + ML-DSA-65; нужен Go 1.27+)
-git clone https://github.com/oviron/libmihomo-android.git
+git clone https://github.com/flint-proxy/libmihomo-android.git
 (cd libmihomo-android/tools/sign-aar && go run . -verify \
   -pub /path/to/oviron-signing-hybrid.pub /path/to/libconcord-android-<tag>.aar)
 ```
@@ -90,7 +92,7 @@ git clone https://github.com/oviron/libmihomo-android.git
 | `v0.1.1-flint.2` | `v0.1.1-flint.2` | 1 |
 | `v0.1.1-flint.1` | `v0.1.1-flint.1` | 1 |
 
-Релизы до `v0.1.1-flint.3` включительно вышли в [oviron/concord](https://github.com/oviron/concord/releases), где библиотека жила раньше, и остаются там.
+Релизы до `v0.1.1-flint.3` включительно вышли в [flint-proxy/concord](https://github.com/flint-proxy/concord/releases), где библиотека жила раньше, и остаются там.
 
 </details>
 
@@ -113,7 +115,7 @@ git clone https://github.com/oviron/libmihomo-android.git
 
 ### Gradle (файловая зависимость)
 
-Закрепите точную версию и её SHA-256 — то и другое есть в [релизе](https://github.com/oviron/libconcord-android/releases), — а сборка скачает и проверит файл:
+Закрепите точную версию и её SHA-256 — то и другое есть в [релизе](https://github.com/flint-proxy/libconcord-android/releases), — а сборка скачает и проверит файл:
 
 ```kotlin
 // app/build.gradle.kts
@@ -127,7 +129,7 @@ val downloadConcord = tasks.register("downloadConcord") {
     inputs.property("sha256", concordSha256)
     outputs.file(concordAar)
     doLast {
-        val url = "https://github.com/oviron/libconcord-android/releases/download/v$concordVersion/libconcord-android-v$concordVersion.aar"
+        val url = "https://github.com/flint-proxy/libconcord-android/releases/download/v$concordVersion/libconcord-android-v$concordVersion.aar"
         val bytes = uri(url).toURL().openStream().use { it.readBytes() }
         val actual = MessageDigest.getInstance("SHA-256")
             .digest(bytes).joinToString("") { "%02x".format(it) }
@@ -312,7 +314,7 @@ class ExampleVpnService : VpnService(), PlatformHost {
 </service>
 ```
 
-CI компилирует этот код и выполняет его на эмуляторе: он лежит в [`src/androidTest`](src/androidTest/kotlin/io/github/oviron/libconcord/example). Полноценное приложение на этой библиотеке — **[oviron/flint-android](https://github.com/oviron/flint-android/blob/main/README.ru.md)**.
+CI компилирует этот код и выполняет его на эмуляторе: он лежит в [`src/androidTest`](src/androidTest/kotlin/io/github/oviron/libconcord/example). Полноценное приложение на этой библиотеке — **[flint-proxy/flint-android](https://github.com/flint-proxy/flint-android/blob/main/README.ru.md)**.
 
 ### Потоки и жизненный цикл
 
@@ -352,7 +354,7 @@ CI компилирует этот код и выполняет его на эм
 
 ### Протокол ядра
 
-Первый запрос сессии — `core.hello`; затем `core.init` задаёт домашний каталог, а `config.apply` применяет профиль. Все методы, их параметры и ответы описаны в [`schema/api.json`](https://github.com/oviron/concord/blob/main/schema/api.json) ядра, а то, на что приложение опирается сверх схемы, — в его [`embedding.md`](https://github.com/oviron/concord/blob/main/.agents/embedding.md). Читайте их на теге того ядра, что входит в ваш релиз.
+Первый запрос сессии — `core.hello`; затем `core.init` задаёт домашний каталог, а `config.apply` применяет профиль. Все методы, их параметры и ответы описаны в [`schema/api.json`](https://github.com/flint-proxy/concord/blob/main/schema/api.json) ядра, а то, на что приложение опирается сверх схемы, — в его [`embedding.md`](https://github.com/flint-proxy/concord/blob/main/.agents/embedding.md). Читайте их на теге того ядра, что входит в ваш релиз.
 
 > [!NOTE]
 > Версия следует за Concord, а не за API библиотеки: закрепляйте точный тег и смотрите `CHANGELOG.md` перед обновлением. Несовместимое изменение нативной границы повышает `bridgeABI`.
@@ -360,7 +362,7 @@ CI компилирует этот код и выполняет его на эм
 ## Сборка из исходников
 
 ```sh
-git clone --recurse-submodules https://github.com/oviron/libconcord-android.git
+git clone --recurse-submodules https://github.com/flint-proxy/libconcord-android.git
 cd libconcord-android
 
 export ANDROID_HOME=$HOME/Library/Android/sdk
@@ -376,30 +378,10 @@ export ANDROID_NDK=$ANDROID_HOME/ndk/28.2.13676358
 
 ## Экосистема Flint
 
-`libconcord-android` используется в [Flint для Android](https://github.com/oviron/flint-android/blob/main/README.ru.md) и подходит любому GPL-3.0 приложению. `oviron/mihomo` и `oviron/concord` — форки двух ядер, `libmihomo-android` и `libconcord-android` — Android-библиотеки на них.
-
-```mermaid
-flowchart LR
-  FA["<b>oviron/flint-android</b><br/>Android-клиент"] --> LM["<b>oviron/libmihomo-android</b><br/>Android JNI .aar"]
-  FA --> LC["<b>oviron/libconcord-android</b><br/>Android JNI .aar"]
-  FD["<b>oviron/flint</b><br/>macOS · Windows · Linux"] --> MH
-  LM --> MH["<b>oviron/mihomo</b><br/>ядро, Go"]
-  LC --> CO["<b>oviron/concord</b><br/>ядро, Rust"]
-  MH -. "следует за" .-> UM["MetaCubeX/mihomo"]
-  CO -. "следует за" .-> UC["concord-net/concord"]
-```
-
-| Репозиторий | Роль |
-| :--- | :--- |
-| **[oviron/flint-android](https://github.com/oviron/flint-android/blob/main/README.ru.md)** | Android-клиент с выбором из двух ядер |
-| **[oviron/flint](https://github.com/oviron/flint/blob/main/README.ru.md)** | Клиент для macOS, Windows и Linux |
-| **[oviron/libmihomo-android](https://github.com/oviron/libmihomo-android/blob/main/README.ru.md)** | Android-библиотека с mihomo |
-| **[oviron/libconcord-android](https://github.com/oviron/libconcord-android/blob/main/README.ru.md)** | Android-библиотека с Concord |
-| **[oviron/mihomo](https://github.com/oviron/mihomo/blob/compat/README.ru.md)** | Форк `MetaCubeX/mihomo` |
-| **[oviron/concord](https://github.com/oviron/concord)** | Форк `concord-net/concord` |
+Часть [Flint](https://github.com/flint-proxy): приложения для macOS, Windows, Linux, Android и роутеров на двух ядрах, mihomo и Concord. Все репозитории и их связи — на [странице организации](https://github.com/flint-proxy#how-the-repositories-fit-together).
 
 ## Лицензия и безопасность
 
-Лицензия — **GNU GPL-3.0** (см. [LICENSE](LICENSE)). Concord распространяется под GPL-3.0-or-later и вкомпонован в `libconcord.so`, поэтому на приложение с ним распространяется GPL; код, который Concord взял из других проектов, перечислен в его [THIRD_PARTY_NOTICES.md](https://github.com/oviron/concord/blob/main/THIRD_PARTY_NOTICES.md).
+Лицензия — **GNU GPL-3.0** (см. [LICENSE](LICENSE)). Concord распространяется под GPL-3.0-or-later и вкомпонован в `libconcord.so`, поэтому на приложение с ним распространяется GPL; код, который Concord взял из других проектов, перечислен в его [THIRD_PARTY_NOTICES.md](https://github.com/flint-proxy/concord/blob/main/THIRD_PARTY_NOTICES.md).
 
 Об ошибках пишите в GitHub Issues, об уязвимостях — по [SECURITY.md](SECURITY.md). Коммиты подписываются по DCO (`git commit -s`): см. [CONTRIBUTING.md](CONTRIBUTING.md) и [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).

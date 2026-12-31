@@ -1,6 +1,6 @@
 version: 2
 updates:
-  # The core: a new v*-flint.* tag on the main branch of oviron/concord.
+  # The core: a new v*-flint.* tag on the main branch of flint-proxy/concord.
   - package-ecosystem: gitsubmodule
     directory: /
     schedule:

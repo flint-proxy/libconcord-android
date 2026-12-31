@@ -1,6 +1,6 @@
 # Contributing to libconcord-android
 
-Thank you for considering a contribution! Please read [`README.md`](README.md), [`MAINTENANCE.md`](MAINTENANCE.md) and [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) before making substantial changes. Changes of the core itself go to [oviron/concord](https://github.com/oviron/concord) or to its upstream, [concord-net/concord](https://github.com/concord-net/concord).
+Thank you for considering a contribution! Please read [`README.md`](README.md), [`MAINTENANCE.md`](MAINTENANCE.md) and [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) before making substantial changes. Changes of the core itself go to [flint-proxy/concord](https://github.com/flint-proxy/concord) or to its upstream, [concord-net/concord](https://github.com/concord-net/concord).
 
 ## Developer Certificate of Origin (DCO)
 
@@ -47,7 +47,7 @@ Every pull request runs `.github/workflows/ci.yml`:
 
 1. `lint` — detekt, shellcheck, and the README against the example
 2. `secrets-scan` — gitleaks over the full history
-3. `build` — `.github/workflows/build.yml`, which a release runs too: `libconcord.so` for every ABI, the `.aar` with its checks, and the instrumented tests on an x86_64 emulator
+3. `build` — `.github/workflows/build.yml`, which a release runs too: `libconcord.so` for every ABI, the `.aar` with its checks, the instrumented tests on an x86_64 emulator, and the core contract of flint-proxy/flint-android
 
 ## Pull Request Checklist
 

@@ -141,7 +141,7 @@ jobs:
     needs: aar
     permissions:
       contents: read
-    uses: oviron/flint-android/.github/workflows/core-contract.yaml@main
+    uses: flint-proxy/flint-android/.github/workflows/core-contract.yaml@main
     with:
       core: concord
       artifact: libconcord-android-aar

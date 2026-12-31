@@ -136,12 +136,18 @@ jobs:
           retention-days: 7
 
   # What Flint asks of a core, tested with this .aar in place of the one it
-  # pins: see "Core contract" in MAINTENANCE.md.
+  # pins, in its main and in the release people have: see "Core contract" in
+  # MAINTENANCE.md.
   core-contract:
     needs: aar
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [main, released]
     permissions:
       contents: read
     uses: flint-proxy/flint-android/.github/workflows/core-contract.yaml@main
     with:
       core: concord
+      app: ${{ matrix.app }}
       artifact: libconcord-android-aar

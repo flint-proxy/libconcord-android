@@ -22,7 +22,7 @@ keys, which a successor can replace.
 ## Source layout
 
 ```
-core/                        # Submodule: oviron/concord at a release tag
+core/                        # Submodule: flint-proxy/concord at a release tag
 build-native.sh              # Builds libconcord.so from core/ per ABI into
                              #   src/main/jniLibs/<abi>/ (gitignored)
 build.gradle.kts             # Builds libconcord-jni.so and packs the .aar
@@ -44,7 +44,7 @@ script runs, pins the bundle and its SHA-256.
 
 ## How a new core comes in
 
-1. Move the submodule to the new release tag of oviron/concord. Dependabot
+1. Move the submodule to the new release tag of flint-proxy/concord. Dependabot
    opens this pull request when a tagged commit appears on its main branch; by
    hand:
 
@@ -67,7 +67,7 @@ script runs, pins the bundle and its SHA-256.
 The library is tagged `v<concord>-flint.<n>`: the upstream version of the core
 it embeds and a number of its own, which a change of the library alone raises
 as well. Versions up to `v0.1.1-flint.3` are taken by the releases in
-oviron/concord.
+flint-proxy/concord.
 
 1. Rename `[Unreleased]` in `CHANGELOG.md` to the version, and merge.
 2. Tag and push:
@@ -85,27 +85,27 @@ oviron/concord.
 
 ## Signing
 
-This repository has no keys. `sign-concord.yml` in oviron/libmihomo-android
+This repository has no keys. `sign-concord.yml` in flint-proxy/libmihomo-android
 signs the `.aar` after checking its attestation: that `release.yml` of this
 repository built it from that tag.
 
 ```sh
-gh workflow run sign-concord.yml -R oviron/libmihomo-android -f tag=v<concord>-flint.<n>
-gh run download <run id> -R oviron/libmihomo-android -n signatures -D signatures
-gh release upload v<concord>-flint.<n> signatures/* -R oviron/libconcord-android
+gh workflow run sign-concord.yml -R flint-proxy/libmihomo-android -f tag=v<concord>-flint.<n>
+gh run download <run id> -R flint-proxy/libmihomo-android -n signatures -D signatures
+gh release upload v<concord>-flint.<n> signatures/* -R flint-proxy/libconcord-android
 ```
 
 It checks the name of this repository, of the workflow file and the form of the
 tag, so renaming any of them needs a change there. The keys and their rotation
 are described in its
-[MAINTENANCE.md](https://github.com/oviron/libmihomo-android/blob/main/MAINTENANCE.md);
+[MAINTENANCE.md](https://github.com/flint-proxy/libmihomo-android/blob/main/MAINTENANCE.md);
 after a rotation replace the two public keys here.
 
 ## Core contract
 
 The instrumented tests here cover the library: it loads, the core starts,
 sessions, callbacks and the TUN work. How the core behaves for an app is a
-contract of that app. oviron/flint-android has one that both of its cores are
+contract of that app. flint-proxy/flint-android has one that both of its cores are
 held to. `build.yml` runs it at the end, from `main` of that repository, against
 the `.aar` it has just built, so a pull request with a new core and a release
 pass it alike.

@@ -3,7 +3,7 @@
 ## Reporting a vulnerability
 
 Report vulnerabilities privately through **GitHub Private Security Advisories**:
-https://github.com/oviron/libconcord-android/security/advisories/new
+https://github.com/flint-proxy/libconcord-android/security/advisories/new
 
 If you cannot access GitHub, contact **awdonkin@gmail.com** with subject prefix
 `[libconcord-android security]` to arrange an alternative channel.
@@ -17,9 +17,9 @@ If you cannot access GitHub, contact **awdonkin@gmail.com** with subject prefix
 ## Scope
 
 This repository ships a JNI bridge to the
-[Concord](https://github.com/oviron/concord) core. The bridge (`src/main/`)
+[Concord](https://github.com/flint-proxy/concord) core. The bridge (`src/main/`)
 and the build and release pipeline are in scope. Report issues inside the core
-to [oviron/concord](https://github.com/oviron/concord/security), or to
+to [flint-proxy/concord](https://github.com/flint-proxy/concord/security), or to
 [concord-net/concord](https://github.com/concord-net/concord) if the original
 has them too.
 

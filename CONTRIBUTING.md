@@ -1,6 +1,6 @@
 # Contributing to libconcord-android
 
-Thank you for considering a contribution! Please read [`README.md`](README.md), [`MAINTENANCE.md`](MAINTENANCE.md) and [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) before making substantial changes. Changes of the core itself go to [oviron/concord](https://github.com/oviron/concord) or to its upstream, [concord-net/concord](https://github.com/concord-net/concord).
+Thank you for considering a contribution! Please read [`README.md`](README.md), [`MAINTENANCE.md`](MAINTENANCE.md) and [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) before making substantial changes. Changes of the core itself go to [flint-proxy/concord](https://github.com/flint-proxy/concord) or to its upstream, [concord-net/concord](https://github.com/concord-net/concord).
 
 ## Developer Certificate of Origin (DCO)
 

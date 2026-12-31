@@ -39,8 +39,8 @@ oviron-signing*.pub*         # Public keys of the release signatures
 ```
 
 `build-native.sh` also fills in the CA bundle the core embeds: the file is
-empty in the core's tree, and the core pins the bundle and its SHA-256 in
-`.github/actions/ca-bundle/action.yml`, where the script reads them.
+empty in the core's tree, and `tool/fetch_ca_bundle.sh` in the core, which the
+script runs, pins the bundle and its SHA-256.
 
 ## How a new core comes in
 

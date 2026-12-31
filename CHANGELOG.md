@@ -11,7 +11,7 @@ changes bump `bridgeABI`.
 
 The library has a repository of its own. It was built in
 [oviron/concord](https://github.com/oviron/concord), whose releases hold the
-versions up to 0.1.1-flint.2. The API, `bridgeABI` (1), the names of the
+versions up to 0.1.1-flint.3. The API, `bridgeABI` (1), the names of the
 libraries and of the release files are the same.
 
 ### Changed

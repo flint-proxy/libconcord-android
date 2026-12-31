@@ -66,7 +66,7 @@ empty in the core's tree, and the core pins the bundle and its SHA-256 in
 
 The library is tagged `v<concord>-flint.<n>`: the upstream version of the core
 it embeds and a number of its own, which a change of the library alone raises
-as well. Versions up to `v0.1.1-flint.2` are taken by the releases in
+as well. Versions up to `v0.1.1-flint.3` are taken by the releases in
 oviron/concord.
 
 1. Rename `[Unreleased]` in `CHANGELOG.md` to the version, and merge.
@@ -106,10 +106,9 @@ after a rotation replace the two public keys here.
 The instrumented tests here cover the library: it loads, the core starts,
 sessions, callbacks and the TUN work. How the core behaves for an app is a
 contract of that app. oviron/flint-android has one that both of its cores are
-held to, and it can be run against the `.aar` built here: `build.yml` keeps it
-as the artifact `libconcord-android-aar`, and the job belongs at the end of that
-workflow with `needs: aar`. A pull request with a new core and a release then
-run it alike.
+held to. `build.yml` runs it at the end, from `main` of that repository, against
+the `.aar` it has just built, so a pull request with a new core and a release
+pass it alike.
 
 ## Reproducibility
 

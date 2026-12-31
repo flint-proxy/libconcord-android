@@ -84,10 +84,12 @@ git clone https://github.com/oviron/libmihomo-android.git
 
 | Библиотека | Ядро Concord | `bridgeABI` |
 | :--- | :--- | :---: |
+| `v0.1.1-flint.4` | `v0.1.1-flint.4` | 1 |
+| `v0.1.1-flint.3` | `v0.1.1-flint.3` | 1 |
 | `v0.1.1-flint.2` | `v0.1.1-flint.2` | 1 |
 | `v0.1.1-flint.1` | `v0.1.1-flint.1` | 1 |
 
-Релизы до `v0.1.1-flint.2` включительно вышли в [oviron/concord](https://github.com/oviron/concord/releases), где библиотека жила раньше, и остаются там.
+Релизы до `v0.1.1-flint.3` включительно вышли в [oviron/concord](https://github.com/oviron/concord/releases), где библиотека жила раньше, и остаются там.
 
 </details>
 

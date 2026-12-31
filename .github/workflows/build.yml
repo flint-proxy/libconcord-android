@@ -135,6 +135,13 @@ jobs:
           path: build/reports/androidTests
           retention-days: 7
 
-  # The core contract of an app that embeds the library goes here, as a job
-  # that `needs: aar` and tests the libconcord-android-aar artifact on an
-  # emulator: see "Core contract" in MAINTENANCE.md.
+  # What Flint asks of a core, tested with this .aar in place of the one it
+  # pins: see "Core contract" in MAINTENANCE.md.
+  core-contract:
+    needs: aar
+    permissions:
+      contents: read
+    uses: oviron/flint-android/.github/workflows/core-contract.yaml@main
+    with:
+      core: concord
+      artifact: libconcord-android-aar

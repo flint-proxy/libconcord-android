@@ -9,6 +9,25 @@ changes bump `bridgeABI`.
 
 ## [Unreleased]
 
+## [0.1.1-flint.5] - 2026-12-31
+
+The Kotlin API and `bridgeABI` (1) are the same.
+
+### Changed
+- Concord v0.1.1-flint.5, with upstream's changes up to 31 December. What is
+  new in it is in its
+  [changelog](https://github.com/oviron/concord/blob/v0.1.1-flint.5/CHANGELOG.md).
+- A server the core cannot run stays in its groups as unavailable, and what is
+  sent through it fails with the reason. It was taken out of its groups before.
+  The code of the warning in `core.lastWarnings` is now `proxy_unavailable`; it
+  was `proxy_quarantined`. `subject.name` is the same.
+- A profile with a server, listener or `tun` value that mihomo rejects is
+  rejected as well. The value was ignored, or the server left out, before.
+- The core's own script fetches the CA bundle it embeds.
+- XHTTP under REALITY sends the `User-Agent` of Firefox or Safari when
+  `client-fingerprint` is one of them; it was always Chrome's. The browser
+  versions it names keep up with the releases.
+
 ## [0.1.1-flint.4] - 2026-12-31
 
 The library has a repository of its own. It was built in

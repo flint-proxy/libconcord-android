@@ -357,7 +357,7 @@ Every method except `load`, `isLoaded` and `close` throws `IllegalStateException
 The first request of a session is `core.hello`; `core.init` then names the home directory, and `config.apply` applies a profile. Every method, its parameters and its results are in [`schema/api.json`](https://github.com/flint-proxy/concord/blob/main/schema/api.json) of the core, what a host relies on beyond that in its [`embedding.md`](https://github.com/flint-proxy/concord/blob/main/.agents/embedding.md). Read them at the tag of the core that your release embeds.
 
 > [!NOTE]
-> The version follows Concord, not the API of the library: pin an exact tag and read `CHANGELOG.md` before upgrading. A breaking change of the native boundary raises `bridgeABI`.
+> The version follows Concord, not the API of the library: pin an exact tag and read `CHANGELOG.md` before upgrading. A breaking change of the native boundary, or of what the core answers to an app, raises `bridgeABI`.
 
 ## Building from Source
 

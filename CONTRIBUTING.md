@@ -37,7 +37,7 @@ ANDROID_SERIAL=emulator-5554 ./gradlew :connectedDebugAndroidTest -Pabis=arm64-v
 - **English everywhere:** source code, comments, tests, commit messages, PRs and documentation; `README.ru.md` is the Russian copy of `README.md` and changes with it.
 - **Kotlin:** `detekt --input src --build-upon-default-config --config detekt.yml`.
 - **C:** the JNI glue compiles with `-Wall -Wextra -Werror`.
-- **JNI boundary:** apps depend on the package `io.github.oviron.libconcord`, its API and the names of the two libraries. A breaking change increments `EXPECTED_BRIDGE_ABI` in `Concord.kt`.
+- **JNI boundary:** apps depend on the package `io.github.oviron.libconcord`, its API and the names of the two libraries. A breaking change of it, or of the core's JSON API that Flint uses, increments `EXPECTED_BRIDGE_ABI` in `Concord.kt` (see "Core contract" in [MAINTENANCE.md](MAINTENANCE.md)).
 - **The example in the README** is `src/androidTest/kotlin/io/github/oviron/libconcord/example`, which the tests run. CI fails if the two differ.
 - **License:** contributions are accepted under **GNU GPL-3.0** (`LICENSE`).
 

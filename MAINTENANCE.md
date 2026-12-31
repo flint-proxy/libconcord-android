@@ -57,7 +57,10 @@ script runs, pins the bundle and its SHA-256.
 
 2. Compare the C API: the doc comments in `core/bins/android/src/abi.rs` and
    `core/crates/ffi/src/abi.rs` are the contract that `concord_jni.c` declares
-   by hand. A linker does not notice a changed signature.
+   by hand. A linker does not notice a changed signature. Compare the JSON API
+   too, `git -C core diff <old tag> <new tag> -- schema/api.json`: a method or a
+   field Flint uses that is gone or changed raises `bridgeABI` (see "Core
+   contract").
 3. Update the version matrix in both READMEs, the `concord` badge when the
    upstream version changes, and `CHANGELOG.md`.
 4. Merge once CI is green: it builds every ABI and runs the core on an emulator.
@@ -106,9 +109,21 @@ after a rotation replace the two public keys here.
 The instrumented tests here cover the library: it loads, the core starts,
 sessions, callbacks and the TUN work. How the core behaves for an app is a
 contract of that app. flint-proxy/flint-android has one that both of its cores are
-held to. `build.yml` runs it at the end, from `main` of that repository, against
-the `.aar` it has just built, so a pull request with a new core and a release
-pass it alike.
+held to. `build.yml` runs it at the end against the `.aar` it has just built, so
+a pull request with a new core and a release pass it alike. It runs twice:
+
+- in `main` of that repository, the next Flint;
+- in the latest stable Flint. The app offers people a new release of this
+  library as soon as it is signed, without an update of the app, and takes only
+  the `.so` files from it. So they are tested under the Kotlin side that Flint
+  was built with.
+
+`bridgeABI` is what keeps a core from an app it does not work in: Flint offers
+only the releases with the `bridgeABI` it was built for. When the second run is
+red, the change breaks the Flint people have. Make it compatible; when it has to
+stay, raise `EXPECTED_BRIDGE_ABI` in `Concord.kt`, which covers a change of the
+core's JSON API as much as one of the JNI boundary. The second run is then
+skipped, and the core reaches people with the next version of Flint.
 
 ## Reproducibility
 

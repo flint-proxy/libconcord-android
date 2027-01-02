@@ -9,6 +9,11 @@ changes bump `bridgeABI`.
 
 ## [Unreleased]
 
+### Changed
+- `concord_jni.c` declares `concord_start` with the `on_thread_stop` argument
+  that the next core takes, and passes none: a thread still detaches itself from
+  the JVM as it exits.
+
 ## [0.1.1-flint.6] - 2026-12-31
 
 The Kotlin API and `bridgeABI` (1) are the same.
